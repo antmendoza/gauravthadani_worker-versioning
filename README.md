@@ -1,17 +1,27 @@
 ### Steps to run this sample:
-1) Configure a [Temporal Server](https://github.com/temporalio/samples-go/tree/main/#how-to-use) (such as Temporal Cloud) with apiKey.
+### Configure a [Temporal Server](https://github.com/temporalio/samples-go/tree/main/#how-to-use) (such as Temporal Cloud) with apiKey.
 
-2) Run the following command to start the worker
+
+### Run the following command to start the worker
+```bash
+go run ./autoupgrade
 ```
-go run ./helloworld-apiKey/worker \
-    -target-host my.namespace.tmprl.cloud:7233 \
-    -namespace my.namespace \
-    -api-key CLIENT_API_KEY
+
+### Run the following command to start the example
+```bash
+go run ./starter 
 ```
-3) Run the following command to start the example
+
+
+### set  current version
+```bash
+temporal worker deployment set-current-version --deployment-name test --build-id 1 -y
+
 ```
-go run ./helloworld-apiKey/starter \
-    -target-host my.namespace.tmprl.cloud:7233 \
-    -namespace my.namespace \
-    -api-key CLIENT_API_KEY
-```
+The workflow fails and retries
+
+![Screenshot 2025-10-15 at 15.23.56.png](Screenshot%202025-10-15%20at%2015.23.56.png)
+
+the next execution is stuck and not piked up by any worker
+
+![Screenshot 2025-10-15 at 15.23.51.png](Screenshot%202025-10-15%20at%2015.23.51.png)

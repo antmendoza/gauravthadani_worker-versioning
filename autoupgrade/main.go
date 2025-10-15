@@ -28,7 +28,7 @@ func main() {
 			UseVersioning: true,
 			Version: worker.WorkerDeploymentVersion{
 				DeploymentName: "test",
-				BuildId:        "1",
+				BuildID:        "1",
 			},
 		},
 	})
